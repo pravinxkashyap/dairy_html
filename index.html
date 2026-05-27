@@ -3,175 +3,197 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DairyTech.ai — Consult Now</title>
+  <title>Consult With Us | Dairy ERP Software – DairyTech.ai</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #111827; min-height: 100vh;
-      display: flex; align-items: center; justify-content: center; padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #f3f7f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #1c2b1c;
     }
-    .wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 900px; width: 100%; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
-    .left { background: #1a2e1a; padding: 44px 36px; }
-    .left h2 { font-size: 22px; font-weight: 700; color: white; margin-bottom: 24px; }
-    .perk { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; color: #d1d5db; font-size: 14px; }
-    .perk-icon { width: 32px; height: 32px; background: #166534; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
-    .contact-block { margin-top: 32px; }
-    .contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; color: #9ca3af; font-size: 13px; }
-    .contact-item strong { color: #d1d5db; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .social { display: flex; gap: 10px; margin-top: 20px; }
-    .social a { width: 32px; height: 32px; background: #374151; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #9ca3af; text-decoration: none; font-size: 14px; }
-    .right { background: #1f2937; padding: 44px 36px; }
-    .brand-logo { font-size: 13px; font-weight: 700; color: #4ade80; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
-    .right-title { color: #4ade80; font-size: 16px; font-weight: 600; margin-bottom: 20px; line-height: 1.5; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { margin-bottom: 16px; }
-    label { display: block; font-size: 13px; font-weight: 600; color: #d1d5db; margin-bottom: 5px; }
-    .req { color: #ef4444; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px;
-      background: #374151; border: 1.5px solid #4b5563;
-      border-radius: 7px; font-size: 13px; color: white;
-      outline: none; transition: border-color 0.2s; font-family: inherit;
+    .wrap { width: 100%; max-width: 640px; }
+    .brand { font-size: 22px; font-weight: 800; margin-bottom: 6px; color: #16361b; }
+    .brand b { color: #6fbf3b; }
+    .lead { font-size: 14px; color: #4a5a4a; margin-bottom: 18px; }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(20,60,20,0.10);
+      border-top: 4px solid #6fbf3b;
     }
-    input::placeholder, textarea::placeholder { color: #6b7280; }
-    select option { background: #374151; color: white; }
-    input:focus, select:focus, textarea:focus { border-color: #4ade80; }
-    .phone-row { display: grid; grid-template-columns: 130px 1fr; gap: 8px; }
-    .checkbox-group { background: #374151; border: 1.5px solid #4b5563; border-radius: 7px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
-    .checkbox-label { display: flex; align-items: center; gap: 9px; color: #d1d5db; font-size: 13px; cursor: pointer; font-weight: 400; }
-    .checkbox-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: #4ade80; flex-shrink: 0; }
-    textarea { resize: vertical; min-height: 80px; }
+    .card h3 { font-size: 21px; color: #16361b; margin-bottom: 4px; }
+    .card .sub { font-size: 13px; color: #6a7a6a; margin-bottom: 22px; }
+
+    .field { margin-bottom: 15px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #3a4a3a; margin-bottom: 5px; }
+    label .req { color: #e53935; }
+    input[type=text], input[type=email], input[type=tel], select, textarea {
+      width: 100%; padding: 11px 13px; border: 1px solid #d4ddca; border-radius: 6px;
+      font-size: 14px; font-family: inherit; background: #fff; color: #222;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: #6fbf3b; box-shadow: 0 0 0 3px rgba(111,191,59,0.15);
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .phone-grp { display: flex; gap: 8px; }
+    .phone-grp select { flex: 0 0 150px; }
+    .phone-grp input { flex: 1; }
+
+    .domains { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: 4px; }
+    .domains label {
+      display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13px;
+      color: #2a3a2a; cursor: pointer; margin-bottom: 0;
+    }
+    .domains input { width: auto; }
+
     button {
-      width: 100%; background: #166534; color: white; border: none;
-      padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 700;
-      cursor: pointer; transition: background 0.2s; margin-top: 4px;
+      margin-top: 8px; background: #6fbf3b; color: #fff; border: none;
+      padding: 12px 30px; font-size: 15px; font-weight: 700; border-radius: 6px; cursor: pointer;
     }
-    button:hover { background: #14532d; }
-    button:disabled { background: #1a3a25; cursor: not-allowed; }
-    .status {
-      margin-top: 14px; padding: 10px 14px; border-radius: 7px;
-      font-size: 13px; text-align: center; display: none;
-    }
-    .status.success { background: #064e3b; color: #6ee7b7; border: 1px solid #065f46; }
-    .status.error   { background: #7f1d1d; color: #fca5a5; border: 1px solid #991b1b; }
-    @media (max-width: 640px) { .wrapper { grid-template-columns: 1fr; } .left { display: none; } }
+    button:hover { background: #5da82f; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+
+    .status { margin-top: 14px; font-size: 13px; min-height: 18px; }
+    .status.ok { color: #2e7d32; }
+    .status.err { color: #d32f2f; }
+    .status.pending { color: #6a7a6a; }
   </style>
 </head>
 <body>
-<div class="wrapper">
-  <div class="left">
-    <h2>Some perks of Dairytech</h2>
-    <div class="perk"><div class="perk-icon">🔗</div>Smart Workforce Management</div>
-    <div class="perk"><div class="perk-icon">🤝</div>Better Relations</div>
-    <div class="perk"><div class="perk-icon">👥</div>Experienced Team</div>
-    <div class="perk"><div class="perk-icon">✅</div>Tried &amp; Tested Service</div>
-    <div class="perk"><div class="perk-icon">💬</div>Professional Customer Support</div>
-    <div class="contact-block">
-      <div class="contact-item">
-        <div>
-          <strong>Email Address</strong><br>
-          info@dairytech.ai
-        </div>
-      </div>
-      <div class="contact-item">
-        <div>
-          <strong>Phone Number</strong><br>
-          +1(647)227-3695<br>
-          +91-872-501-3695
-        </div>
-      </div>
-    </div>
-    <div class="social">
-      <a href="#">f</a>
-      <a href="#">𝕏</a>
-      <a href="#">in</a>
-      <a href="#">📷</a>
-    </div>
-  </div>
-  <div class="right">
-    <div class="brand-logo">DAIRYtech.ai</div>
-    <p class="right-title">To talk with a dairy expert or technology expert, fill out the form We will connect and answer all your questions.</p>
+  <div class="wrap">
+    <div class="brand">DAIRY<b>tech.ai</b></div>
+    <div class="lead">First Dairy ERP Software Built for the Dairy Industry. Trace every batch, replace every spreadsheet, and run your full operation in real time.</div>
 
-    <form id="form">
-      <div class="row">
+    <div class="card">
+      <h3>Consult With Us</h3>
+      <div class="sub">Tell us about your dairy operation and our team will get back to you.</div>
+
+      <form id="leadForm">
         <div class="field">
           <label>Name <span class="req">*</span></label>
-          <input name="name" type="text" placeholder="Jane Doe" required>
+          <input type="text" name="name" required>
         </div>
+
         <div class="field">
           <label>Email <span class="req">*</span></label>
-          <input name="email" type="email" placeholder="jane@dairyfarm.com" required>
+          <input type="email" name="email" required>
         </div>
-      </div>
-      <div class="field">
-        <label>Phone number <span class="req">*</span></label>
-        <div class="phone-row">
-          <select name="phone_country">
-            <option value="IN">India (भारत)</option>
-            <option value="US">United States</option>
-            <option value="CA">Canada</option>
-            <option value="GB">UK</option>
-            <option value="AU">Australia</option>
-            <option value="AE">UAE</option>
-          </select>
-          <input name="phone_number" type="tel" placeholder="+91" required>
+
+        <div class="field">
+          <label>Phone number <span class="req">*</span></label>
+          <div class="phone-grp">
+            <select id="country" name="country" required>
+              <option value="India" data-code="+91" selected>India (+91)</option>
+              <option value="United States" data-code="+1">United States (+1)</option>
+              <option value="Canada" data-code="+1">Canada (+1)</option>
+              <option value="United Kingdom" data-code="+44">United Kingdom (+44)</option>
+              <option value="Australia" data-code="+61">Australia (+61)</option>
+              <option value="United Arab Emirates" data-code="+971">UAE (+971)</option>
+              <option value="Saudi Arabia" data-code="+966">Saudi Arabia (+966)</option>
+              <option value="Kenya" data-code="+254">Kenya (+254)</option>
+              <option value="Nigeria" data-code="+234">Nigeria (+234)</option>
+              <option value="South Africa" data-code="+27">South Africa (+27)</option>
+              <option value="New Zealand" data-code="+64">New Zealand (+64)</option>
+              <option value="Ireland" data-code="+353">Ireland (+353)</option>
+              <option value="Netherlands" data-code="+31">Netherlands (+31)</option>
+              <option value="Other" data-code="">Other</option>
+            </select>
+            <input type="tel" id="phone" name="phone_number" placeholder="Mobile number" required>
+          </div>
         </div>
-      </div>
-      <div class="field">
-        <label>Company name <span class="req">*</span></label>
-        <input name="company_name" type="text" placeholder="Fresh Valley Dairy" required>
-      </div>
-      <div class="field">
-        <label>Business Domain <span class="req">*</span></label>
-        <div class="checkbox-group">
-          <label class="checkbox-label"><input type="checkbox" name="business_domain" value="Dairy Business Consulting"> Dairy Business Consulting</label>
-          <label class="checkbox-label"><input type="checkbox" name="business_domain" value="Milk Production Management"> Milk Production Management</label>
-          <label class="checkbox-label"><input type="checkbox" name="business_domain" value="Dairy Analytics"> Dairy Analytics</label>
-          <label class="checkbox-label"><input type="checkbox" name="business_domain" value="Dairy Retail & Consumer Operations"> Dairy Retail &amp; Consumer Operations</label>
-          <label class="checkbox-label"><input type="checkbox" name="business_domain" value="Milk Transportations"> Milk Transportations</label>
-          <label class="checkbox-label"><input type="checkbox" name="business_domain" value="Milk Distribution"> Milk Distribution</label>
+
+        <div class="field">
+          <label>Company name <span class="req">*</span></label>
+          <input type="text" name="company_name" required>
         </div>
-      </div>
-      <div class="field">
-        <label>Please tell us a little bit about your requirements? <span class="req">*</span></label>
-        <textarea name="requirements" placeholder="We process 30,000 litres/day and need better batch tracking..." required></textarea>
-      </div>
-      <button type="submit" id="btn">Consult Now</button>
-    </form>
-    <div class="status" id="status"></div>
+
+        <div class="field">
+          <label>Business Domain <span class="req">*</span></label>
+          <div class="domains">
+            <label><input type="checkbox" class="domain" value="Dairy Business Consulting"> Dairy Business Consulting</label>
+            <label><input type="checkbox" class="domain" value="Milk Production Management"> Milk Production Management</label>
+            <label><input type="checkbox" class="domain" value="Dairy Analytics"> Dairy Analytics</label>
+            <label><input type="checkbox" class="domain" value="Dairy Retail & Consumer Operations"> Dairy Retail &amp; Consumer Operations</label>
+            <label><input type="checkbox" class="domain" value="Milk Transportations"> Milk Transportations</label>
+            <label><input type="checkbox" class="domain" value="Milk Distribution"> Milk Distribution</label>
+          </div>
+          <input type="hidden" name="business_domain" id="business_domain">
+        </div>
+
+        <div class="field">
+          <label>Please tell us a little bit about your requirements? <span class="req">*</span></label>
+          <textarea name="requirements" required></textarea>
+        </div>
+
+        <input type="hidden" name="source" value="dairytech">
+
+        <button type="submit" id="submitBtn">Submit</button>
+        <div class="status" id="status"></div>
+      </form>
+    </div>
   </div>
-</div>
-<script>
-const SUBMIT_URL = 'https://lead-automation.staging02.com/submit';
-document.getElementById('form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = document.getElementById('btn');
-  const statusEl = document.getElementById('status');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  // Collect checkboxes as comma-separated string
-  const fd = new FormData(e.target);
-  const data = {};
-  for (const [k, v] of fd.entries()) {
-    if (data[k]) { data[k] = data[k] + ', ' + v; } else { data[k] = v; }
-  }
-  data.source = 'dairytech';
-  try {
-    await fetch(SUBMIT_URL, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
+
+  <script>
+    const ENDPOINT = "https://lead-automation.staging02.com/submit";
+
+    const form = document.getElementById('leadForm');
+    const statusEl = document.getElementById('status');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Block submission until every required field is valid (shows native prompts)
+      if (!form.reportValidity()) return;
+
+      // Collect multi-select business domains into the hidden field
+      const domains = [...document.querySelectorAll('.domain:checked')].map(c => c.value);
+      document.getElementById('business_domain').value = domains.join(', ');
+      if (domains.length === 0) {
+        statusEl.textContent = 'Please select at least one business domain.';
+        statusEl.className = 'status err';
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      const countrySel = document.getElementById('country');
+      const code = countrySel.selectedOptions[0].getAttribute('data-code') || '';
+      if (data.phone_number) data.phone_number = (code ? code + ' ' : '') + data.phone_number;
+      data.submitted_at = new Date().toISOString();
+
+      statusEl.textContent = 'Sending...';
+      statusEl.className = 'status pending';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const out = await res.json().catch(() => ({ ok: res.ok }));
+        if (res.ok && out.ok !== false) {
+          statusEl.textContent = 'Thank you! Our team will reach out shortly.';
+          statusEl.className = 'status ok';
+          form.reset();
+        } else {
+          statusEl.textContent = 'Something went wrong: ' + (out.error || res.status);
+          statusEl.className = 'status err';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Could not reach the server: ' + err.message;
+        statusEl.className = 'status err';
+      } finally {
+        btn.disabled = false;
+      }
     });
-    statusEl.className = 'status success';
-    statusEl.textContent = '✅ Pipeline triggered — lead sent to automation.';
-    statusEl.style.display = 'block';
-    e.target.reset();
-  } catch (err) {
-    statusEl.className = 'status error';
-    statusEl.textContent = '⚠️ Could not reach server: ' + err.message;
-    statusEl.style.display = 'block';
-  }
-  btn.disabled = false; btn.textContent = 'Consult Now';
-});
-</script>
+  </script>
 </body>
 </html>
